@@ -5,7 +5,7 @@ import { Logger } from "@nestjs/common";
 
 export class App {
     static logger = new Logger(App.name);
-    static api = 'api/v1';
+    static api = conf.api;
     static isProd = conf.NODE_ENV === 'production';
     static host = this.isProd ? '0.0.0.0' : 'localhost';
     static port = conf.port ?? 3000;
@@ -16,7 +16,10 @@ export class App {
         app.setGlobalPrefix(this.api);
 
         await app.listen(this.port, this.host, () => {
-            this.logger.log(`Server is running on: http://${this.host}:${this.port}/${this.api}`);
+            this.logger.log(
+                `\nServer is running on: http://${this.host}:${this.port}/${this.api}\n` +
+                `GraphQL is running on: http://${this.host}:${this.port}/${this.api}/graphql`,
+            );
         });
     }
 }

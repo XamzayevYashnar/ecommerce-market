@@ -1,2 +1,5 @@
 allowBuilds:
+  '@apollo/protobufjs': true
   '@parcel/watcher': true
+  '@prisma/engines': true
+  prisma: true
