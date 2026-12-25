@@ -1,7 +1,7 @@
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
 import { conf } from "./config";
-import { Logger } from "@nestjs/common";
+import { Logger, ValidationPipe } from "@nestjs/common";
 
 export class App {
     static logger = new Logger(App.name);
@@ -14,6 +14,11 @@ export class App {
         const app = await NestFactory.create(AppModule);
 
         app.setGlobalPrefix(this.api);
+
+        app.useGlobalPipes(new ValidationPipe({
+            whitelist: true,
+            transform: true,
+        }))
 
         await app.listen(this.port, this.host, () => {
             this.logger.log(
