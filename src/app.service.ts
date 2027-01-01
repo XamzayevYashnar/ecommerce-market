@@ -2,6 +2,7 @@ import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
 import { conf } from "./config";
 import { Logger, ValidationPipe } from "@nestjs/common";
+import cookieParser from "cookie-parser";
 
 export class App {
     static logger = new Logger(App.name);
@@ -15,10 +16,17 @@ export class App {
 
         app.setGlobalPrefix(this.api);
 
+        app.use(cookieParser());
+
+        app.enableCors({
+            origin: [conf.CLIENT_URL, 'https://apollographql.com', 'http://localhost:3000'],
+            credentials: true,
+        });
+
         app.useGlobalPipes(new ValidationPipe({
             whitelist: true,
             transform: true,
-        }))
+        }));
 
         await app.listen(this.port, this.host, () => {
             this.logger.log(

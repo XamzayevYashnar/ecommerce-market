@@ -14,7 +14,7 @@ type User {
 
 enum Role {
   SUPER_ADMIN
-  STAFF
+  SELLER
   CLIENT
 }
 
@@ -29,6 +29,13 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 """
 scalar DateTime
 
+type SignIn {
+  accessToken: String!
+  refreshToken: String!
+  message: String!
+  status: Boolean!
+}
+
 type Query {
   users: [User!]!
   user(id: Int!): User!
@@ -38,6 +45,7 @@ type Mutation {
   createUser(CreateUserInput: CreateUserInput!): User!
   updateUser(id: Int!, UpdateUserInput: UpdateUserInput!): User!
   deleteUser(id: Int!): User!
+  signIn(signInInput: SignInInput!): SignIn!
 }
 
 input CreateUserInput {
@@ -54,4 +62,9 @@ input UpdateUserInput {
   password: String
   role: Role
   isActive: IsActive
+}
+
+input SignInInput {
+  email: String!
+  password: String!
 }

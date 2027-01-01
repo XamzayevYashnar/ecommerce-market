@@ -10,6 +10,16 @@ export class UsersService {
         private readonly prisma: PrismaService,
     ){}
 
+    async isExists(email: string){
+        const isExists = await this.prisma.user.findUnique({ where: { email } });
+
+        if (!isExists){
+            throw new NotFoundException("User is not found");
+        }
+
+        return isExists;
+    }
+
     async findAll(){
         return this.prisma.user.findMany({ omit: {
             password: true

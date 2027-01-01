@@ -1,11 +1,13 @@
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { join } from 'path';
 import { UsersModule } from './modules/users/users.module';
 import { PrismaModule } from './config/db/prisma.module';
-import { App } from './app.service';
 import { conf } from './config';
+import { AuthModule } from './modules/auth/auth.module';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   imports: [
@@ -13,12 +15,24 @@ import { conf } from './config';
       driver: ApolloDriver,
       useFactory: () => ({
         autoSchemaFile: join(process.cwd(), 'graphql/schema.gql'),
-        playground: true,
+        playground: false,
+        plugins: [
+          ApolloServerPluginLandingPageLocalDefault({
+            includeCookies: true,
+          }),
+        ],
         path: `/${conf.api}/graphql`,
+        context: ({ req, res }: { req: Request, res: Response }) => ({ req, res }),
       }),
+    }),
+    JwtModule.register({
+      global: true,
+      secret: conf.JWT.JWT_ACCESS_SECRET,
+      signOptions: { expiresIn: conf.JWT.JWT_ACCESS_EXPIRES },
     }),
     PrismaModule,
     UsersModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
