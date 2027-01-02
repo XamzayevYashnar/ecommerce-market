@@ -3,6 +3,7 @@ import { PrismaService } from '../../config/db/prisma.service';
 import { CreateUserInput } from './dto/create-user.input';
 import { Crypt } from '../../infrastructure/lib/Crypt';
 import { UpdateUserInput } from './dto/update-user.input';
+import { Role } from 'generated/prisma/enums';
 
 @Injectable()
 export class UsersService {
@@ -23,6 +24,10 @@ export class UsersService {
     async findAll(){
         return this.prisma.user.findMany({ omit: {
             password: true
+        }, where: {
+            role: {
+                in: [Role.CLIENT, Role.SELLER]
+            }
         }});
     }
 

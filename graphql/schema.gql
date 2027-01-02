@@ -14,6 +14,7 @@ type User {
 
 enum Role {
   SUPER_ADMIN
+  ADMIN
   SELLER
   CLIENT
 }
@@ -37,15 +38,36 @@ type SignIn {
 }
 
 type Query {
+  admins: [User!]!
+  admin(id: Int!): User!
   users: [User!]!
   user(id: Int!): User!
 }
 
 type Mutation {
+  createAdmin(CreateUserInput: CreateAdminInput!): User!
+  updateAdmin(id: Int!, UpdateUserInput: UpdateAdminDto!): User!
+  deleteAdmin(id: Int!): User!
   createUser(CreateUserInput: CreateUserInput!): User!
   updateUser(id: Int!, UpdateUserInput: UpdateUserInput!): User!
   deleteUser(id: Int!): User!
   signIn(signInInput: SignInInput!): SignIn!
+}
+
+input CreateAdminInput {
+  email: String!
+  username: String!
+  password: String!
+  isActive: IsActive
+  role: Role!
+}
+
+input UpdateAdminDto {
+  email: String
+  username: String
+  password: String
+  isActive: IsActive
+  role: Role
 }
 
 input CreateUserInput {

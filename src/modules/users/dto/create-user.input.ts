@@ -1,5 +1,5 @@
 import { Field, InputType } from '@nestjs/graphql';
-import { IsEmail, IsEnum, IsIn, IsOptional, IsString, IsStrongPassword } from 'class-validator';
+import { IsEmail, IsEnum, IsIn, IsNotEmpty, IsOptional, IsString, IsStrongPassword } from 'class-validator';
 import { IsActive, Role } from '../../../../generated/prisma/enums';
 
 @InputType() 
@@ -13,6 +13,8 @@ export class CreateUserInput {
   username: string;
 
   @Field()
+  @IsString()
+  @IsNotEmpty()
   @IsStrongPassword()
   password: string;
 

@@ -8,6 +8,7 @@ import { PrismaModule } from './config/db/prisma.module';
 import { conf } from './config';
 import { AuthModule } from './modules/auth/auth.module';
 import { JwtModule } from '@nestjs/jwt';
+import { AdminsModule } from './modules/admins/admins.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { JwtModule } from '@nestjs/jwt';
       secret: conf.JWT.JWT_ACCESS_SECRET,
       signOptions: { expiresIn: conf.JWT.JWT_ACCESS_EXPIRES },
     }),
+    AdminsModule,
     PrismaModule,
     UsersModule,
     AuthModule,
